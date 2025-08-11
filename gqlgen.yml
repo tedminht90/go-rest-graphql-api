@@ -1,0 +1,14 @@
+schema:
+- graph/schema.graphqls
+exec:
+  filename: graph/generated.go
+model:
+  filename: graph/models_gen.go
+resolver:
+  dir: graph
+  filename: graph/resolver.go
+autobind:
+- "go_user_graphql_rest/internal/domain"
+
+# Optional: turn on to get a new go.mod entry for the gqlgen runtime
+# omit_gqlgen_version_tag: false

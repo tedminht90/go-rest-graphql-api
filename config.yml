@@ -1,0 +1,9 @@
+server:
+  port: "8090"
+database:
+  host: "192.168.40.101"
+  port: 5432
+  user: "test_user"
+  password: "password"
+  dbname: "test"
+  schema: "test_nodejs"
