@@ -4,21 +4,25 @@ package main
 // Tệp này khởi tạo và cấu hình server với cả REST API và GraphQL endpoint
 
 import (
-	"go_user_graphql_rest/graph"                                 // GraphQL schema và resolver
-	"go_user_graphql_rest/internal/infrastructure/config"       // Cấu hình ứng dụng
-	"go_user_graphql_rest/internal/infrastructure/persistence"  // Database và repository
-	"go_user_graphql_rest/internal/interfaces/api/routes"       // REST API routes
-	"go_user_graphql_rest/internal/usecase"                     // Business logic layer
-	"log"                                                        // Logging cơ bản
+	"go_user_graphql_rest/graph"                               // GraphQL schema và resolver
+	"go_user_graphql_rest/internal/infrastructure/config"      // Cấu hình ứng dụng
+	"go_user_graphql_rest/internal/infrastructure/persistence" // Database và repository
+	"go_user_graphql_rest/internal/interfaces/api/routes"      // REST API routes
+	"go_user_graphql_rest/internal/usecase"                    // Business logic layer
+	"log"                                                      // Logging cơ bản
 
-	"github.com/99designs/gqlgen/graphql/handler"     // GraphQL server handler
-	"github.com/99designs/gqlgen/graphql/playground"  // GraphQL playground UI
-	"github.com/gin-contrib/cors"                     // CORS middleware cho Gin
-	"github.com/gin-gonic/gin"                        // Web framework
-	"go.uber.org/zap"                                 // Structured logging
+	// For os.Getenv
+	"github.com/99designs/gqlgen/graphql/handler"    // GraphQL server handler
+	"github.com/99designs/gqlgen/graphql/playground" // GraphQL playground UI
+	"github.com/gin-contrib/cors"                    // CORS middleware cho Gin
+	"github.com/gin-gonic/gin"                       // Web framework
+	"github.com/joho/godotenv"                       // Import godotenv
+	"go.uber.org/zap"                                // Structured logging
 )
 
 func main() {
+	// Load .env file
+	godotenv.Load()
 	// Tải cấu hình từ file config.yml
 	// LoadConfig() đọc các thiết lập như database connection, server port
 	config, err := config.LoadConfig()

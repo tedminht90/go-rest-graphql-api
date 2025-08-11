@@ -1,0 +1,38 @@
+# Binaries for programs and plugins
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go toolchain
+*.out
+
+# Dependency directories (remove the comment below to include it if you're not using Go modules)
+# vendor/
+
+# Go module cache
+# go.mod
+# go.sum
+
+# Environment variables file
+.env
+
+# IDE specific files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Log files
+*.log
+
+# Database files
+*.db
+*.sqlite3
+
+# Generated files by gqlgen
+graph/generated.go
+graph/models_gen.go

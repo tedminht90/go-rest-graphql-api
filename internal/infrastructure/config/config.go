@@ -5,34 +5,43 @@ import (
 )
 
 // Config holds all configuration for the application.
-// It's populated from a config file and environment variables.
+// It's populated from environment variables.
 type Config struct {
 	Server struct {
-		Port string `mapstructure:"port"`
+		Port string
 	}
 	Database struct {
-		Host     string `mapstructure:"host"`
-		Port     int    `mapstructure:"port"`
-		User     string `mapstructure:"user"`
-		Password string `mapstructure:"password"`
-		DBName   string `mapstructure:"dbname"`
-		Schema   string `mapstructure:"schema"`
+		Host     string
+		Port     int
+		User     string
+		Password string
+		DBName   string
+		Schema   string
 	}
 }
 
-// LoadConfig reads configuration from file or environment variables.
+// LoadConfig reads configuration from environment variables.
 func LoadConfig() (config Config, err error) {
-	viper.AddConfigPath("./")
-	viper.SetConfigName("config")
-	viper.SetConfigType("yml")
-
 	viper.AutomaticEnv()
 
-	err = viper.ReadInConfig()
-	if err != nil {
-		return
-	}
+	// Set default values
+	viper.SetDefault("SERVER_PORT", "8090")
+	viper.SetDefault("DB_HOST", "localhost")
+	viper.SetDefault("DB_PORT", 5432)
+	viper.SetDefault("DB_USER", "user")
+	viper.SetDefault("DB_PASSWORD", "password")
+	viper.SetDefault("DB_NAME", "database")
+	viper.SetDefault("DB_SCHEMA", "public")
 
-	err = viper.Unmarshal(&config)
-	return
+	// Populate config struct directly from viper
+	config.Server.Port = viper.GetString("SERVER_PORT")
+
+	config.Database.Host = viper.GetString("DB_HOST")
+	config.Database.Port = viper.GetInt("DB_PORT")
+	config.Database.User = viper.GetString("DB_USER")
+	config.Database.Password = viper.GetString("DB_PASSWORD")
+	config.Database.DBName = viper.GetString("DB_NAME")
+	config.Database.Schema = viper.GetString("DB_SCHEMA")
+
+	return config, nil
 }
